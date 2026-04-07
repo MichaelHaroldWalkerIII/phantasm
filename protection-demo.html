@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noai, noimageai, noimageindex">
+    <meta name="googlebot" content="max-image-preview:none">
+    <meta name="description" content="Content protection demonstration - Protected from AI training">
+    
+    <title>Protected Content Demo</title>
+    
+    <style>
+        /* Protection Styles */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+        
+        input, textarea {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+        
+        ::selection { background: transparent; }
+        ::-moz-selection { background: transparent; }
+        
+        img {
+            pointer-events: none;
+            -webkit-touch-callout: none;
+        }
+        
+        @media print {
+            body * { 
+                display: none !important; 
+            }
+            body:after { 
+                content: "Printing is disabled for copyright protection."; 
+                display: block !important;
+                font-size: 20px;
+                text-align: center;
+                margin-top: 50px;
+            }
+        }
+        
+        /* Regular styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .protection-status {
+            background: #f0f4f8;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .status-active {
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .protected-content {
+            background: #fafafa;
+            padding: 20px;
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        /* Honeypot (invisible to users) */
+        .hp-field {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Content Protection System Demo</h1>
+        
+        <div class="protection-status">
+            <h2><span class="status-indicator status-active"></span>Protection Status: ACTIVE</h2>
+            <p>This page demonstrates comprehensive protection against AI crawling and content scraping.</p>
+        </div>
+        
+        <div class="alert">
+            <strong>⚠️ Notice:</strong> This content is protected by copyright and technical measures. 
+            Unauthorized scraping, copying, or use for AI training is prohibited.
+        </div>
+        
+        <h2>Active Protection Features</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🚫 AI Crawler Blocking</h3>
+                <p>Blocks known AI training bots including GPTBot, CCBot, and others via robots.txt and server-side filtering.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🖱️ Copy Protection</h3>
+                <p>Text selection, right-click, and copy/paste are disabled to prevent easy content extraction.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🔍 DevTools Detection</h3>
+                <p>Monitors for Developer Tools usage and blocks access when detected.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>⏱️ Rate Limiting</h3>
+                <p>Limits request frequency to prevent automated scraping and bot access.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🎯 Behavior Analysis</h3>
+                <p>Tracks user behavior patterns to identify and block bot-like activity.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🍯 Honeypot Traps</h3>
+                <p>Invisible elements that only bots interact with, triggering automatic blocking.</p>
+            </div>
+        </div>
+        
+        <h2>Protected Content Example</h2>
+        
+        <div class="protected-content">
+            <h3>This is Protected Content</h3>
+            <p>This text is protected by multiple layers of security. It cannot be easily copied, scraped, or used for AI training. The content includes invisible watermarks and tracking mechanisms.</p>
+            <p>Try right-clicking, selecting text, or opening Developer Tools to see the protection in action.</p>
+        </div>
+        
+        <h2>Implementation Code</h2>
+        
+        <div class="code-block">
+// Initialize content protection
+const protection = new ContentProtectionSystem({
+    rate_limit_window: 900,
+    max_requests_per_window: 100,
+    block_ai_crawlers: true,
+    enable_honeypot: true,
+    track_sessions: true
+});
+
+// Apply protection middleware
+app.use(protection.protect());
+        </div>
+        
+        <h2>Server Headers</h2>
+        
+        <div class="code-block">
+X-Robots-Tag: noai, noimageai
+X-Content-Protection: active
+Cache-Control: private, no-cache, no-store
+X-Frame-Options: SAMEORIGIN
+        </div>
+        
+        <h2>Protection Statistics</h2>
+        
+        <div id="stats" class="protection-status">
+            <p>Active Sessions: <span id="active-sessions">0</span></p>
+            <p>Blocked IPs: <span id="blocked-ips">0</span></p>
+            <p>Violations Detected: <span id="violations">0</span></p>
+            <p>Last Updated: <span id="last-update">Never</span></p>
+        </div>
+    </div>
+    
+    <!-- Honeypot fields (invisible to real users) -->
+    <div class="hp-field">
+        <input type="text" name="email_confirm" id="hp-email" tabindex="-1" autocomplete="off">
+        <a href="/trap" id="hp-link">Special offer</a>
+    </div>
+    
+    <!-- Protection Script -->
+    <script src="content-protection-client.js"></script>
+    <script>
+        // Initialize protection with custom config
+        if (typeof ContentProtector !== 'undefined') {
+            ContentProtector.init({
+                disableRightClick: true,
+                disableTextSelection: true,
+                disableCopy: true,
+                disablePrint: true,
+                disableDevTools: true,
+                detectAutomation: true,
+                honeypotElements: true,
+                mouseTracking: true,
+                behaviorAnalysis: true,
+                
+                onViolation: function(type) {
+                    // Update violation counter
+                    const violationsEl = document.getElementById('violations');
+                    if (violationsEl) {
+                        const current = parseInt(violationsEl.textContent) || 0;
+                        violationsEl.textContent = current + 1;
+                    }
+                    
+                    console.log('Protection violation detected:', type);
+                },
+                
+                onSuspiciousActivity: function(activity) {
+                    console.log('Suspicious activity:', activity);
+                }
+            });
+        }
+        
+        // Simulate stats update (in real implementation, this would fetch from server)
+        function updateStats() {
+            const stats = {
+                activeSessions: Math.floor(Math.random() * 50) + 10,
+                blockedIps: Math.floor(Math.random() * 20) + 5,
+                lastUpdate: new Date().toLocaleTimeString()
+            };
+            
+            document.getElementById('active-sessions').textContent = stats.activeSessions;
+            document.getElementById('blocked-ips').textContent = stats.blockedIps;
+            document.getElementById('last-update').textContent = stats.lastUpdate;
+        }
+        
+        // Update stats every 30 seconds
+        updateStats();
+        setInterval(updateStats, 30000);
+        
+        // Additional protection: Detect automation frameworks
+        if (navigator.webdriver || window.callPhantom || window._phantom) {
+            document.body.innerHTML = '<h1>Automated access detected and blocked</h1>';
+        }
+        
+        // Monitor for suspicious rapid scrolling (bot behavior)
+        let scrollCount = 0;
+        let scrollTimer;
+        window.addEventListener('scroll', function() {
+            scrollCount++;
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(function() {
+                if (scrollCount > 10) {
+                    console.warn('Rapid scrolling detected - possible bot behavior');
+                }
+                scrollCount = 0;
+            }, 1000);
+        });
+        
+        // Add canvas fingerprinting for tracking
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = 'top';
+        ctx.font = '14px Arial';
+        ctx.fillText('🛡️', 2, 2);
+        const fingerprint = canvas.toDataURL();
+        
+        // Log protection initialization
+        console.log('%c⚠️ CONTENT PROTECTION ACTIVE', 
+            'color: red; font-size: 20px; font-weight: bold;');
+        console.log('%cThis content is protected by copyright and technical measures.',
+            'color: red; font-size: 14px;');
+        console.log('%cUnauthorized access attempts are logged and may result in legal action.',
+            'color: red; font-size: 14px;');
+    </script>
+</body>
+</html>
